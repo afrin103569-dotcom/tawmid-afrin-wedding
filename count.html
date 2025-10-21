@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tawmid & Afrin's Wedding Countdown</title>
+    
+    <style>
+        /* --- General Styling and Fonts (Elegant Theme) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0); /* Soft, light background */
+            color: #333;
+            padding: 20px;
+        }
+
+        /* --- Main Container --- */
+        .countdown-container {
+            background-color: #ffffff;
+            padding: 60px 80px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            border: 1px solid #ddd;
+        }
+
+        /* --- Couple's Names and Title --- */
+        .names {
+            font-family: 'Playfair Display', serif;
+            color: #6a0572; /* Deep Plum/Wine color for elegance */
+            font-size: 3.5em;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+        
+        .title {
+            color: #b8006e; /* Rose Gold/Pink accent */
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            margin-bottom: 25px;
+        }
+
+        .date-info {
+            color: #777;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* --- Countdown Display --- */
+        #countdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background-color: #e8e8e8;
+            color: #6a0572; 
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            flex-basis: 20%; 
+            min-width: 110px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s;
+        }
+
+        .time-box:hover {
+            background-color: #fce4ec; /* Light pink hover effect */
+        }
+
+        .value {
+            font-size: 3em;
+            font-weight: 700;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            display: block;
+            text-transform: uppercase;
+            margin-top: 8px;
+            font-weight: 400;
+            color: #333;
+        }
+
+        /* --- Footer Note --- */
+        .note {
+            margin-top: 30px;
+            font-size: 1em;
+            color: #999;
+            font-style: italic;
+        }
+        
+        .heart {
+            color: #b8006e;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="countdown-container">
+        <div class="title">Exam Finished, Celebration Begins!</div>
+        <div class="names">Tawmid <span class="heart">♥</span> Afrin</div>
+
+        <p class="date-info">Our wedding journey begins **10 days after the HSC 2028 Exam**.</p>
+        <p class="date-info" style="font-weight: bold; color: #6a0572;">Estimated Date: Wednesday, June 20, 2028</p>
+
+        <div id="countdown">
+            </div>
+
+        <p class="note">
+            The countdown to forever... (Best of luck with the HSC first!)
+        </p>
+    </div>
+
+    <script>
+        // *********************************************************
+        // *** Your Wedding Date (10 days after estimated HSC End) ***
+        // *********************************************************
+        var countDownDate = new Date("Jun 20, 2028 18:00:00").getTime(); // Set to June 20, 2028 at 6:00 PM
+
+        // Get the container element
+        var countdownElement = document.getElementById("countdown");
+
+        // Function to create a time box element
+        function createTimeBox(value, label) {
+            // Add a leading zero if the value is a single digit for aesthetics
+            const displayValue = value < 10 && label !== "Days" ? "0" + value : value;
+            return `
+                <div class="time-box">
+                    <span class="value">${displayValue}</span>
+                    <span class="label">${label}</span>
+                </div>
+            `;
+        }
+
+        // Update the countdown every 1 second
+        var x = setInterval(function() {
+            var now = new Date().getTime();
+            var distance = countDownDate - now;
+
+            // Calculations
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result with the new structure
+            if (distance > 0) {
+                countdownElement.innerHTML = 
+                    createTimeBox(days, "Days") +
+                    createTimeBox(hours, "Hours") +
+                    createTimeBox(minutes, "Minutes") +
+                    createTimeBox(seconds, "Seconds");
+            } else {
+                // If the countdown is finished
+                clearInterval(x);
+                countdownElement.innerHTML = '<div style="color: #6a0572; font-size: 1.8em; padding: 20px;">We are officially MARRIED! 🥂</div>';
+            }
+        }, 1000);
+    </script>
+
+</body>
+  </html>
+          
